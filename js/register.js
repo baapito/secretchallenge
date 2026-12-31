@@ -1,5 +1,5 @@
-import { api, getSessionToken } from './api.js?v=lb1';
-import { renderHeader, renderFooter, renderStepper } from './ui.js?v=v10';
+import { api, getSessionToken } from './api.js?v=v16';
+import { renderHeader, renderFooter, renderStepper } from './ui.js?v=v16';
 
 const loader = document.getElementById('gate-loader');
 const gateErr = document.getElementById('gate-error');
@@ -33,7 +33,8 @@ async function init() {
   try {
     const state = await api.getSessionState();
     const completed = state.completedLevels || [];
-    renderStepper('register', completed);
+    const doneSteps = state.reviewSubmitted ? [...completed, 'review'] : completed;
+    renderStepper('register', doneSteps);
 
     if (state.registered) {
       window.location.href = 'result.html';
@@ -46,6 +47,11 @@ async function init() {
       loader.classList.add('hidden');
       gateErr.classList.remove('hidden');
       gateErrMsg.textContent = `Access denied: you have not completed ${missing.toUpperCase()} on the server yet.`;
+      return;
+    }
+
+    if (!state.reviewSubmitted) {
+      window.location.href = 'review.html';
       return;
     }
 
