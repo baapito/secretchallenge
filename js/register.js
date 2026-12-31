@@ -1,5 +1,5 @@
-import { api, getSessionToken } from './api.js';
-import { renderHeader, renderFooter, renderStepper } from './ui.js';
+import { api, getSessionToken } from './api.js?v=lb1';
+import { renderHeader, renderFooter, renderStepper } from './ui.js?v=lb1';
 
 const loader = document.getElementById('gate-loader');
 const gateErr = document.getElementById('gate-error');
@@ -70,6 +70,7 @@ form.addEventListener('submit', async (e) => {
 
   const payload = {
     fullName: document.getElementById('fullName').value.trim(),
+    state: document.getElementById('state').value.trim(),
     email: document.getElementById('email').value.trim(),
     mobile: document.getElementById('mobile').value.trim(),
     upiId: document.getElementById('upiId').value.trim(),
@@ -79,6 +80,11 @@ form.addEventListener('submit', async (e) => {
   if (payload.fullName.length < 2) {
     regErr.classList.remove('hidden');
     regErr.textContent = 'Please enter your full name.';
+    return;
+  }
+  if (payload.state.length < 2) {
+    regErr.classList.remove('hidden');
+    regErr.textContent = 'Please enter or select your state.';
     return;
   }
   if (!payload.consent) {
