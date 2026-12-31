@@ -69,7 +69,7 @@ async function init() {
       startBtn.textContent = 'Competition Unavailable';
       startBtn.disabled = true;
     } else {
-      prizeText.textContent = `Open • ${info.totalQuestions ?? 35} questions across 3 levels`;
+      prizeText.textContent = `Open • ${info.totalQuestions ?? 30} questions across 3 levels`;
       alertEl.className = 'hidden';
       alertEl.innerHTML = '';
       // Show bold banner ONLY while ₹500 is NOT claimed; hide silently once claimed!
