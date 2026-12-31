@@ -83,7 +83,7 @@ export function renderHeader(statusInfo = null) {
           </span>
         </a>
         <nav class="header-nav" aria-label="Primary navigation">
-          <a href="leaderboard.html">Leaderboard</a>
+          <a href="result.html">My Result</a>
           <a href="https://www.youtube.com/@Baapito" target="_blank" rel="noopener">YouTube</a>
           <a href="rules.html">Rules</a>
           <a href="contact.html">Contact</a>
@@ -104,7 +104,7 @@ export function renderFooter() {
     <footer class="site-footer">
       <div class="footer-links">
         <a href="index.html">Home</a>
-        <a href="leaderboard.html">Leaderboard</a>
+        <a href="result.html">My Result</a>
         <a href="https://www.youtube.com/@Baapito" target="_blank" rel="noopener">Baapito YouTube</a>
         <a href="rules.html">Official Rules</a>
         <a href="privacy.html">Privacy Policy</a>
