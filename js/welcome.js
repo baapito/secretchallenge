@@ -1,5 +1,5 @@
-import { api, getSessionToken, setSessionToken } from './api.js?v=light2';
-import { renderHeader, renderFooter, formatDateTime, showToast } from './ui.js?v=light2';
+import { api, getSessionToken, setSessionToken } from './api.js?v=light3';
+import { renderHeader, renderFooter, formatDateTime, showToast } from './ui.js?v=light3';
 
 const acceptBox = document.getElementById('accept-rules');
 const startBtn = document.getElementById('start-btn');
