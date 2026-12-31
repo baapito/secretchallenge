@@ -1,5 +1,5 @@
-import { api, getSessionToken } from './api.js';
-import { renderHeader, renderFooter, renderStepper, escapeHtml, showToast } from './ui.js?v=v10';
+import { api, getSessionToken } from './api.js?v=v16';
+import { renderHeader, renderFooter, renderStepper, escapeHtml, showToast } from './ui.js?v=v16';
 
 const level = document.body.dataset.level; // level1 | level2 | level3
 const nextPage = document.body.dataset.next; // level2.html | level3.html | register.html
@@ -129,6 +129,7 @@ async function init() {
   try {
     const state = await api.getSessionState();
     completedLevels = state.completedLevels || [];
+    if (state.reviewSubmitted) completedLevels.push('review');
     renderStepper(level, completedLevels);
 
     if (state.registered) {
