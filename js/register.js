@@ -1,5 +1,5 @@
 import { api, getSessionToken } from './api.js?v=lb1';
-import { renderHeader, renderFooter, renderStepper } from './ui.js?v=lb1';
+import { renderHeader, renderFooter, renderStepper } from './ui.js?v=v10';
 
 const loader = document.getElementById('gate-loader');
 const gateErr = document.getElementById('gate-error');
