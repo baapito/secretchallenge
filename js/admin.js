@@ -140,11 +140,11 @@ function renderOverview(data) {
   document.getElementById('stats-grid').innerHTML = `
     <div class="stat-card">
       <div class="label">Competition Status</div>
-      <div class="value" style="font-size:1.35rem;text-transform:uppercase;color:${s.competitionStatus === 'active' ? 'var(--green)' : 'var(--red-bright)'};">${escapeHtml(s.competitionStatus)}</div>
+      <div class="value" style="font-size:1.35rem;text-transform:uppercase;color:${s.competitionStatus === 'active' ? 'var(--green)' : 'var(--red)'};">${escapeHtml(s.competitionStatus)}</div>
     </div>
     <div class="stat-card">
       <div class="label">Main Prize</div>
-      <div class="value" style="font-size:1.35rem;color:${s.prizeClaimed ? 'var(--gold)' : '#fff'};">${s.prizeClaimed ? 'CLAIMED' : 'UNCLAIMED'}</div>
+      <div class="value" style="font-size:1.35rem;color:${s.prizeClaimed ? '#b45309' : 'var(--teal)'};">${s.prizeClaimed ? 'CLAIMED' : 'UNCLAIMED'}</div>
     </div>
     <div class="stat-card">
       <div class="label">Total Finishers</div>
