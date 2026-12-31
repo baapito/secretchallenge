@@ -123,7 +123,8 @@ export function renderStepper(activeStep, completedLevels = []) {
     { id: 'level1', label: '01 • Video' },
     { id: 'level2', label: '02 • GK' },
     { id: 'level3', label: '03 • Hunt' },
-    { id: 'register', label: '04 • Claim' },
+    { id: 'review', label: '04 • Review' },
+    { id: 'register', label: '05 • Claim' },
   ];
   el.innerHTML = steps.map((s) => {
     const cls = s.id === activeStep
