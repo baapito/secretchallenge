@@ -1,5 +1,5 @@
 import { api, getSessionToken } from './api.js';
-import { renderHeader, renderFooter, renderStepper, escapeHtml, showToast } from './ui.js';
+import { renderHeader, renderFooter, renderStepper, escapeHtml, showToast } from './ui.js?v=v10';
 
 const level = document.body.dataset.level; // level1 | level2 | level3
 const nextPage = document.body.dataset.next; // level2.html | level3.html | register.html
