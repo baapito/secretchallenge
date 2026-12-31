@@ -145,7 +145,7 @@ if (resetBtn) {
     startErr.classList.add('hidden');
     acceptBox.checked = false;
     startBtn.textContent = competitionOpen
-      ? 'Enter Level 1 — Begin The Hunt →'
+      ? 'Start Level 1 →'
       : 'Competition Unavailable';
     startBtn.disabled = true;
 
