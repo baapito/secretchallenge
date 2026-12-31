@@ -41,7 +41,7 @@ async function loadLeaderboard() {
       wBox.innerHTML = `
         <div class="alert info" style="margin:0;">
           <strong>Main ₹${escapeHtml(data.prizeAmount ?? 500)} prize is still UNCLAIMED!</strong>
-          Be the first player to crack all 35 questions and register to take #1 spot.
+          Be the first player to crack all 30 questions and register to take #1 spot.
         </div>
       `;
     }
