@@ -195,6 +195,12 @@ export const api = {
       : localFetch('/session/result');
   },
 
+  async lookupResultByEmail(email) {
+    return getMode() === 'firebase'
+      ? fbCall('lookupResultByEmail', { email })
+      : localFetch('/result/lookup', { method: 'POST', body: { email } });
+  },
+
   // -------------------- Admin API (Firestore 6-Digit OTP) --------------------
 
   async adminRequestOtp() {
