@@ -1,5 +1,5 @@
-import { api, getSessionToken } from './api.js?v=res1';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=res1';
+import { api, getSessionToken } from './api.js?v=res3';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=res3';
 
 const loader = document.getElementById('result-loader');
 const lookupCard = document.getElementById('lookup-card');
