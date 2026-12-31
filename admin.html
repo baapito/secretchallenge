@@ -258,14 +258,20 @@
                 <input class="form-input" id="s-max-attempts" type="number" min="3" max="50" value="15" />
               </div>
               <div class="form-group">
-                <label class="form-label" for="s-start">Start Date &amp; Time (IST — India Time)</label>
-                <input class="form-input" id="s-start" type="datetime-local" />
-                <div class="form-help">Saved in UTC automatically • Displayed in IST on homepage</div>
+                <label class="form-label" for="s-start">Start Date &amp; Time (IST — type directly or pick)</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input class="form-input mono" id="s-start" type="text" placeholder="2027-01-01 00:00 or 01/01/2027 12:00 AM" />
+                  <input id="s-start-picker" type="datetime-local" title="Pick Start Date & Time" style="width:44px;min-width:44px;padding:8px;border:1px solid #c4dad5;border-radius:10px;background:#fff;cursor:pointer;" />
+                </div>
+                <div class="form-help">Examples: <code>2027-01-01 00:00</code> • <code>01/01/2027 06:30 PM</code> (IST)</div>
               </div>
               <div class="form-group">
-                <label class="form-label" for="s-end">Closing Date &amp; Time (IST — India Time)</label>
-                <input class="form-input" id="s-end" type="datetime-local" />
-                <div class="form-help">Saved in UTC automatically • Displayed in IST on homepage</div>
+                <label class="form-label" for="s-end">Closing Date &amp; Time (IST — type directly or pick)</label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input class="form-input mono" id="s-end" type="text" placeholder="2027-01-05 23:59 or 05/01/2027 11:59 PM" />
+                  <input id="s-end-picker" type="datetime-local" title="Pick Closing Date & Time" style="width:44px;min-width:44px;padding:8px;border:1px solid #c4dad5;border-radius:10px;background:#fff;cursor:pointer;" />
+                </div>
+                <div class="form-help">Examples: <code>2027-01-05 23:59</code> • <code>05/01/2027 11:59 PM</code> (IST)</div>
               </div>
             </div>
 
@@ -316,7 +322,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="js/config.js?v=lb1"></script>
-  <script type="module" src="js/admin.js?v=lb1"></script>
+  <script src="js/config.js?v=dt1"></script>
+  <script type="module" src="js/admin.js?v=dt1"></script>
 </body>
 </html>
