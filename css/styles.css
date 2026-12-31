@@ -445,28 +445,64 @@ main.wide {
 .unclaimed-banner {
   max-width: 680px;
   margin: 0 auto 20px;
-  padding: 18px 22px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #fffbe0 0%, #e6faf5 100%);
-  border: 2px solid #00bfa1;
-  box-shadow: 0 6px 20px rgba(0, 156, 132, 0.12);
+  padding: 20px 24px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #fffbe0, #e0faf4, #ffe8f3, #f0e8ff, #fffbe0);
+  background-size: 320% 320%;
+  border: 2.5px solid #00bfa1;
+  box-shadow: 0 8px 26px rgba(0, 191, 161, 0.24);
   text-align: center;
+  animation: unclaimedShift 5s ease infinite, unclaimedGlow 2.8s ease-in-out infinite;
 }
 
 .unclaimed-title {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 4vw, 1.85rem);
+  font-size: clamp(1.3rem, 4.2vw, 1.95rem);
   font-weight: 800;
-  color: #0f2421;
   letter-spacing: -0.01em;
   line-height: 1.2;
+  background: linear-gradient(90deg, #00826e, #c89500, #d81b60, #6d28d9, #00826e);
+  background-size: 280% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: unclaimedTextShift 4s linear infinite;
 }
 
 .unclaimed-sub {
   margin-top: 6px;
-  font-size: clamp(0.92rem, 2.5vw, 1.05rem);
+  font-size: clamp(0.92rem, 2.5vw, 1.06rem);
   font-weight: 600;
-  color: #007563;
+  color: #0f2421;
+}
+
+@keyframes unclaimedShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes unclaimedTextShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 280% 50%; }
+}
+
+@keyframes unclaimedGlow {
+  0%, 100% {
+    border-color: #00bfa1;
+    box-shadow: 0 8px 26px rgba(0, 191, 161, 0.28);
+    transform: scale(1);
+  }
+  33% {
+    border-color: #f0b90b;
+    box-shadow: 0 10px 30px rgba(240, 185, 11, 0.34);
+    transform: scale(1.015);
+  }
+  66% {
+    border-color: #e11d74;
+    box-shadow: 0 10px 30px rgba(225, 29, 116, 0.26);
+    transform: scale(1.015);
+  }
 }
 
 .meta-strip {
