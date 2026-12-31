@@ -53,8 +53,12 @@ async function init() {
     const prizeText = document.getElementById('prize-status-text');
     const alertEl = document.getElementById('status-alert');
 
+    const unclaimedCallout = document.getElementById('unclaimed-callout');
+    const unclaimedPrize = document.getElementById('unclaimed-prize');
+
     if (info.competitionStatus !== 'active') {
       competitionOpen = false;
+      if (unclaimedCallout) unclaimedCallout.classList.add('hidden');
       prizeText.textContent = info.competitionStatus === 'upcoming'
         ? 'Opening soon — stay tuned to Baapito!'
         : 'Competition is currently closed';
@@ -68,6 +72,15 @@ async function init() {
       prizeText.textContent = `Open • ${info.totalQuestions ?? 35} questions across 3 levels`;
       alertEl.className = 'hidden';
       alertEl.innerHTML = '';
+      // Show bold banner ONLY while ₹500 is NOT claimed; hide silently once claimed!
+      if (unclaimedCallout) {
+        if (!info.prizeClaimed) {
+          if (unclaimedPrize) unclaimedPrize.textContent = info.prizeAmount ?? 500;
+          unclaimedCallout.classList.remove('hidden');
+        } else {
+          unclaimedCallout.classList.add('hidden');
+        }
+      }
     }
 
     // Check if returning user already has a valid server session
