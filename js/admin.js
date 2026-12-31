@@ -1,5 +1,5 @@
-import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=fix3';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=fix3';
+import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=lb1';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=lb1';
 
 // Helpers to convert UTC ISO <-> IST datetime-local input value cleanly
 function isoToIstLocal(iso) {
@@ -166,6 +166,7 @@ function renderOverview(data) {
     wBox.innerHTML = `
       <div class="meta-strip" style="margin:12px 0;">
         <div class="meta-item"><span class="k">Name</span><span class="v">${escapeHtml(w.fullName)}</span></div>
+        <div class="meta-item"><span class="k">State</span><span class="v">${escapeHtml(w.state || '—')}</span></div>
         <div class="meta-item"><span class="k">Email</span><span class="v">${escapeHtml(w.email)}</span></div>
         <div class="meta-item"><span class="k">Mobile</span><span class="v">${escapeHtml(w.mobile)}</span></div>
         <div class="meta-item"><span class="k">UPI ID</span><span class="v mono">${escapeHtml(w.upiId || 'Not provided')}</span></div>
@@ -183,12 +184,13 @@ function renderOverview(data) {
       <td class="mono"><span class="tag winner">${p.finalistNumber ? '#' + escapeHtml(p.finalistNumber) : '—'}</span></td>
       <td class="mono">${escapeHtml(p.id)}</td>
       <td>${escapeHtml(p.fullName)}</td>
+      <td>${escapeHtml(p.state || '—')}</td>
       <td>${escapeHtml(p.email)}</td>
       <td>${escapeHtml(p.mobile)}</td>
       <td class="mono">${escapeHtml(p.upiId || '—')}</td>
       <td>${escapeHtml(formatDateTime(p.registeredAt))}</td>
     </tr>
-  `).join('') || '<tr><td colspan="7" class="text-muted text-center">No finalists registered yet.</td></tr>';
+  `).join('') || '<tr><td colspan="8" class="text-muted text-center">No finalists registered yet.</td></tr>';
 
   // Settings form (shown in easy IST date/time pickers!)
   document.getElementById('s-status').value = s.competitionStatus || 'active';
