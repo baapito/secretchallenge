@@ -1,9 +1,34 @@
-import { api, getSessionToken } from './api.js?v=fix3';
-import { renderHeader, renderFooter, formatDateTime, escapeHtml } from './ui.js?v=fix3';
+import { api, getSessionToken, setSessionToken } from './api.js?v=fix4';
+import { renderHeader, renderFooter, formatDateTime, escapeHtml, showToast } from './ui.js?v=fix4';
 
 const acceptBox = document.getElementById('accept-rules');
 const startBtn = document.getElementById('start-btn');
 const startErr = document.getElementById('start-error');
+const resetBtn = document.getElementById('reset-session-btn');
+const resetMsg = document.getElementById('reset-msg');
+
+function clearSavedParticipantData() {
+  // Remove participant session token
+  setSessionToken('');
+  // Remove saved draft answers & any participant browser state (never log out Admin!)
+  const keepKeys = new Set(['baapito_admin_session_token', 'baapito_local_admin_key']);
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i--) {
+      const k = sessionStorage.key(i);
+      if (k && k.startsWith('baapito_') && !keepKeys.has(k)) {
+        sessionStorage.removeItem(k);
+      }
+    }
+  } catch {}
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('baapito_') && !keepKeys.has(k)) {
+        localStorage.removeItem(k);
+      }
+    }
+  } catch {}
+}
 
 renderFooter();
 renderHeader(null);
@@ -70,7 +95,7 @@ async function init() {
   } catch (err) {
     document.getElementById('prize-status-text').textContent = 'Unable to connect to server';
     startErr.classList.remove('hidden');
-    startErr.textContent = 'Could not reach the competition backend. Make sure the local server is running (`npm start`).';
+    startErr.textContent = 'Could not reach the competition server. Please refresh and try again.';
     competitionOpen = false;
   }
 }
@@ -109,5 +134,25 @@ startBtn.addEventListener('click', async () => {
     startBtn.textContent = origText;
   }
 });
+
+if (resetBtn) {
+  resetBtn.addEventListener('click', () => {
+    const ok = confirm('Clear your saved session and all remembered draft answers on this device, and start fresh from Level 1?');
+    if (!ok) return;
+
+    clearSavedParticipantData();
+    delete startBtn.dataset.resume;
+    startErr.classList.add('hidden');
+    acceptBox.checked = false;
+    startBtn.textContent = competitionOpen
+      ? 'Enter Level 1 — Begin The Hunt →'
+      : 'Competition Unavailable';
+    startBtn.disabled = true;
+
+    resetMsg.classList.remove('hidden');
+    resetMsg.textContent = 'Cleared! Your old session and saved answers have been removed. Accept the rules above to start a brand-new session.';
+    showToast('Session & saved answers cleared!');
+  });
+}
 
 init();
