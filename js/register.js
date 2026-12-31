@@ -99,7 +99,7 @@ form.addEventListener('submit', async (e) => {
 
   try {
     await api.submitRegistration(payload);
-    window.location.href = 'result.html';
+    window.location.href = 'result.html?welcome=1';
   } catch (err) {
     regErr.classList.remove('hidden');
     regErr.textContent = err.message || 'Registration failed. Please check your details and retry.';
