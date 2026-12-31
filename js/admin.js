@@ -31,7 +31,8 @@ let cachedOverview = null;
 function showAdminAlert(type, msg) {
   adminAlert.className = `alert ${type}`;
   adminAlert.textContent = msg;
-  setTimeout(() => adminAlert.classList.add('hidden'), 5000);
+  adminAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => adminAlert.classList.add('hidden'), 6000);
 }
 
 function toggleTypeFields() {
@@ -290,17 +291,30 @@ document.getElementById('question-form').addEventListener('submit', async (e) =>
         })
     : [];
 
+  const promptText = document.getElementById('q-prompt').value.trim();
+  const answerText = document.getElementById('q-answer').value.trim();
+  if (!promptText) {
+    showAdminAlert('error', 'Please enter Question Text before saving.');
+    document.getElementById('q-prompt').focus();
+    return;
+  }
+  if (!answerText) {
+    showAdminAlert('error', 'Please enter the Correct Answer before saving.');
+    document.getElementById('q-answer').focus();
+    return;
+  }
+
   const payload = {
     id: document.getElementById('q-id').value.trim() || undefined,
     level: document.getElementById('q-level').value,
     type,
     order: Number(document.getElementById('q-order').value) || 1,
     enabled: document.getElementById('q-enabled').value === 'true',
-    prompt: document.getElementById('q-prompt').value.trim(),
+    prompt: promptText,
     hint: document.getElementById('q-hint').value.trim(),
     options,
     answerKey: {
-      answer: document.getElementById('q-answer').value.trim(),
+      answer: answerText,
       alternatives: document.getElementById('q-alternatives').value.split(',').map((s) => s.trim()).filter(Boolean),
       allowTypo: type === 'text' && document.getElementById('q-allow-typo').checked,
       maxTypoDistance: Number(document.getElementById('q-max-typo').value) || 0,
