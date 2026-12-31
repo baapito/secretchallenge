@@ -85,15 +85,25 @@ function toggleTypeFields() {
   document.getElementById('typo-group').classList.toggle('hidden', isMcq);
 }
 
-function resetQuestionForm() {
+function getNextOrderForLevel(level) {
+  const list = (cachedOverview?.questions || []).filter((q) => q.level === level);
+  if (list.length === 0) return 1;
+  const maxOrder = list.reduce((max, q) => Math.max(max, Number(q.order) || 0), 0);
+  return maxOrder + 1;
+}
+
+function resetQuestionForm(keepLevel = true) {
+  const levelEl = document.getElementById('q-level');
+  const selectedLevel = keepLevel ? levelEl.value : 'level1';
   document.getElementById('q-form-title').textContent = 'Add / Edit Question & Private Answer Key';
   document.getElementById('q-id').value = '';
+  levelEl.value = selectedLevel;
   document.getElementById('q-prompt').value = '';
   document.getElementById('q-hint').value = '';
   document.getElementById('q-options').value = '';
   document.getElementById('q-answer').value = '';
   document.getElementById('q-alternatives').value = '';
-  document.getElementById('q-order').value = '1';
+  document.getElementById('q-order').value = String(getNextOrderForLevel(selectedLevel));
   document.getElementById('q-enabled').value = 'true';
   document.getElementById('q-allow-typo').checked = true;
   document.getElementById('q-max-typo').value = '1';
@@ -256,6 +266,12 @@ function renderOverview(data) {
   }).join('') || '<tr><td colspan="3" class="text-muted text-center">No audit events recorded yet.</td></tr>';
 
   renderQuestionsTable();
+  // Auto-suggest next Display Order when creating a new question (not editing)
+  if (!document.getElementById('q-id').value.trim()) {
+    document.getElementById('q-order').value = String(
+      getNextOrderForLevel(document.getElementById('q-level').value)
+    );
+  }
 }
 
 async function loadDashboard() {
@@ -283,6 +299,14 @@ document.querySelectorAll('.tab-btn').forEach((btn) => {
 });
 
 document.getElementById('q-type').addEventListener('change', toggleTypeFields);
+document.getElementById('q-level').addEventListener('change', () => {
+  // Only auto-update Display Order when adding a NEW question
+  if (!document.getElementById('q-id').value.trim()) {
+    document.getElementById('q-order').value = String(
+      getNextOrderForLevel(document.getElementById('q-level').value)
+    );
+  }
+});
 document.getElementById('filter-level').addEventListener('change', renderQuestionsTable);
 document.getElementById('q-reset-form').addEventListener('click', resetQuestionForm);
 document.getElementById('refresh-btn').addEventListener('click', loadDashboard);
@@ -368,8 +392,8 @@ document.getElementById('question-form').addEventListener('submit', async (e) =>
   try {
     await api.adminSaveQuestion(payload);
     showAdminAlert('success', 'Question and private answer key saved!');
-    resetQuestionForm();
     await loadDashboard();
+    resetQuestionForm(true);
   } catch (err) {
     showAdminAlert('error', err.message);
   }
