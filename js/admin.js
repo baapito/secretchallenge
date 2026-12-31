@@ -240,7 +240,6 @@ function renderOverview(data) {
   document.getElementById('s-max-attempts').value = String(s.maxAttemptsPerLevel ?? 15);
   document.getElementById('s-start').value = s.startDateText || isoToIstTyped(s.startDate);
   document.getElementById('s-end').value = s.endDateText || isoToIstTyped(s.endDate);
-  document.getElementById('s-fin-enabled').checked = Boolean(s.finalistRewardEnabled);
   document.getElementById('s-fin-text').value = s.finalistRewardText || '';
   document.getElementById('s-demo-notice').checked = Boolean(s.demoNotice);
 
@@ -389,7 +388,6 @@ document.getElementById('settings-form').addEventListener('submit', async (e) =>
     maxAttemptsPerLevel: Number(document.getElementById('s-max-attempts').value),
     startDateText: rawStart,
     endDateText: rawEnd,
-    finalistRewardEnabled: document.getElementById('s-fin-enabled').checked,
     finalistRewardText: document.getElementById('s-fin-text').value.trim(),
     demoNotice: document.getElementById('s-demo-notice').checked,
   };
