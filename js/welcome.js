@@ -1,5 +1,5 @@
-import { api, getSessionToken, setSessionToken } from './api.js?v=lb1';
-import { renderHeader, renderFooter, formatDateTime, escapeHtml, showToast } from './ui.js?v=lb1';
+import { api, getSessionToken, setSessionToken } from './api.js?v=light2';
+import { renderHeader, renderFooter, formatDateTime, showToast } from './ui.js?v=light2';
 
 const acceptBox = document.getElementById('accept-rules');
 const startBtn = document.getElementById('start-btn');
@@ -64,12 +64,10 @@ async function init() {
         : 'This competition has closed. Thank you for participating with Baapito!';
       startBtn.textContent = 'Competition Unavailable';
       startBtn.disabled = true;
-    } else if (info.prizeClaimed) {
-      prizeText.textContent = 'Main prize claimed — finalist slots still open!';
-      alertEl.className = 'alert info';
-      alertEl.innerHTML = `<strong>Main ₹${escapeHtml(info.prizeAmount)} prize has already been claimed</strong> — you can still play all 3 levels to qualify as an eligible finalist!`;
     } else {
-      prizeText.textContent = `UNCLAIMED • First of ${info.totalQuestions ?? 35} questions wins ₹${info.prizeAmount ?? 500}!`;
+      prizeText.textContent = `Open • ${info.totalQuestions ?? 35} questions across 3 levels`;
+      alertEl.className = 'hidden';
+      alertEl.innerHTML = '';
     }
 
     // Check if returning user already has a valid server session
