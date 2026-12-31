@@ -1,5 +1,5 @@
-import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=lb1';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=v10';
+import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=v16';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=v16';
 
 // Helpers to convert UTC ISO <-> easy typed IST text ("YYYY-MM-DD HH:MM")
 function isoToIstLocal(iso) {
@@ -224,6 +224,7 @@ function renderOverview(data) {
         <div class="meta-item"><span class="k">Mobile</span><span class="v">${escapeHtml(w.mobile)}</span></div>
         <div class="meta-item"><span class="k">UPI ID</span><span class="v mono">${escapeHtml(w.upiId || 'Not provided')}</span></div>
       </div>
+      ${w.review ? `<div class="alert info"><strong>Winner Review:</strong> ${escapeHtml(w.review)}</div>` : ''}
       <div class="form-help">Participant ID: <span class="mono">${escapeHtml(w.id)}</span> • Server Timestamp: ${escapeHtml(formatDateTime(w.registeredAt))}</div>
     `;
   } else {
@@ -241,9 +242,10 @@ function renderOverview(data) {
       <td>${escapeHtml(p.email)}</td>
       <td>${escapeHtml(p.mobile)}</td>
       <td class="mono">${escapeHtml(p.upiId || '—')}</td>
+      <td style="max-width:220px;white-space:normal;">${escapeHtml(p.review || '—')}</td>
       <td>${escapeHtml(formatDateTime(p.registeredAt))}</td>
     </tr>
-  `).join('') || '<tr><td colspan="8" class="text-muted text-center">No finalists registered yet.</td></tr>';
+  `).join('') || '<tr><td colspan="9" class="text-muted text-center">No finalists registered yet.</td></tr>';
 
   // Settings form — show exact typed text if saved, else IST formatted date
   document.getElementById('s-status').value = s.competitionStatus || 'active';
