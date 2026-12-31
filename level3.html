@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 3 — Baapito Investigation | Baapito</title>
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-level="level3" data-next="register.html">
+  <div id="site-header"></div>
+
+  <main class="page-enter">
+    <div id="stepper" class="stepper"></div>
+
+    <div class="level-header">
+      <div>
+        <span class="q-badge">Level 03 of 03 • Final Stage</span>
+        <h1>Baapito Investigation</h1>
+      </div>
+      <div class="attempt-chip" id="attempt-chip">Checking session...</div>
+    </div>
+
+    <p class="card-subtitle">
+      The ultimate test: 20 deep questions about Baapito’s YouTube videos — hidden objects, colors, words, locations, and subtle details. Complete all 20 to unlock final registration!
+    </p>
+
+    <div id="level-alert" class="hidden"></div>
+
+    <form id="level-form" novalidate>
+      <div id="questions-container">
+        <div class="loader"><div class="spinner"></div> Decrypting final investigation dossier...</div>
+      </div>
+
+      <div id="submit-bar" class="hidden mt-3">
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+          Verify All 20 Answers &amp; Unlock Registration →
+        </button>
+      </div>
+    </form>
+
+    <div class="security-note">
+      <span>🛡️</span>
+      <span>Only verified Level 1–3 completions can unlock the prize registration form.</span>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/level.js"></script>
+</body>
+</html>

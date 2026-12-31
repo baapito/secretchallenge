@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 2 — General Knowledge | Baapito</title>
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-level="level2" data-next="level3.html">
+  <div id="site-header"></div>
+
+  <main class="page-enter">
+    <div id="stepper" class="stepper"></div>
+
+    <div class="level-header">
+      <div>
+        <span class="q-badge">Level 02 of 03</span>
+        <h1>General Knowledge Arena</h1>
+      </div>
+      <div class="attempt-chip" id="attempt-chip">Checking session...</div>
+    </div>
+
+    <p class="card-subtitle">
+      Ten questions spanning GK, cartoons, science, logic, and puzzles. Question order and answer options are randomized for every participant.
+    </p>
+
+    <div id="level-alert" class="hidden"></div>
+
+    <form id="level-form" novalidate>
+      <div id="questions-container">
+        <div class="loader"><div class="spinner"></div> Shuffling Level 2 questions...</div>
+      </div>
+
+      <div id="submit-bar" class="hidden mt-3">
+        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">
+          Verify Level 2 Answers →
+        </button>
+      </div>
+    </form>
+
+    <div class="security-note">
+      <span>🛡️</span>
+      <span>Strict server-side progression enforced. Skipping levels is blocked.</span>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/level.js"></script>
+</body>
+</html>

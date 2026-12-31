@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Rules — Baapito Secret Challenge</title>
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="page-enter">
+    <article class="card legal-doc">
+      <span class="q-badge">Official Document</span>
+      <h1>Official Competition Rules</h1>
+      <p class="text-muted">Organiser: <strong>Baapito</strong> • Contact: <a href="mailto:business.baapito@gmail.com">business.baapito@gmail.com</a></p>
+
+      <h2>1. Free Participation</h2>
+      <p>Entry to the Baapito Secret Challenge is <strong>100% free</strong>. No purchase, payment, subscription fee, or monetary deposit is required to participate or win.</p>
+
+      <h2>2. Competition Format &amp; Schedule</h2>
+      <p>Competition window: <strong>1 January 2027 (12:00 AM IST)</strong> to <strong>5 January 2027 (11:59 PM IST)</strong>.</p>
+      <ul>
+        <li><strong>Level 1 (Video Secret Challenge):</strong> 5 questions based on the Baapito YouTube video containing the QR code.</li>
+        <li><strong>Level 2 (General Knowledge):</strong> 10 multiple-choice questions on GK, cartoons, science, logic, and puzzles.</li>
+        <li><strong>Level 3 (Baapito Investigation):</strong> 20 questions about the Baapito YouTube channel and published videos.</li>
+      </ul>
+      <p>All levels must be completed in sequential order using a single valid session. Correct answers are verified strictly on the organiser’s backend server.</p>
+
+      <h2>3. Main Prize &amp; Winner Selection</h2>
+      <p>There is <strong>exactly one (1) main winner</strong> who receives <strong>₹500 (INR)</strong>. Winner determination is controlled atomically by the server database transaction timestamp when a participant successfully completes all 35 questions and submits a valid final registration. Client-side device clocks, screenshots, or browser timestamps are not accepted.</p>
+
+      <h2>4. Eligible Finalists</h2>
+      <p>Participants who complete all 35 questions and submit their <strong>full name, email address, and mobile number</strong> after the ₹500 main prize has already been claimed receive an official <strong>finalist number</strong>. All eligible finalists will receive a small gift, with the gift value decided according to their finalist number. Baapito will contact finalists <strong>ONLY</strong> via official email: <strong>business.baapito@gmail.com</strong>.</p>
+
+      <h2>5. Eligibility &amp; Age Notice</h2>
+      <p>Open to eligible viewers who can lawfully receive the prize in India. Participants under 18 years of age must obtain permission from a parent or legal guardian before submitting personal details or accepting prize delivery.</p>
+
+      <h2>6. Disqualification &amp; Fair Play</h2>
+      <p>Automated bots, scripts, multiple duplicate registrations, brute-force guessing, tampering with requests, or exploiting technical errors may result in immediate disqualification at the organiser’s discretion.</p>
+
+      <h2>7. YouTube Disclaimer</h2>
+      <p>This competition is created and administered solely by <strong>Baapito</strong>. YouTube is not a sponsor, endorser, administrator, or affiliate of this challenge and bears no responsibility for it.</p>
+
+      <div class="mt-3"><a href="index.html" class="btn btn-secondary">← Back to Challenge Home</a></div>
+    </article>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/config.js"></script>
+  <script type="module">
+    import { renderHeader, renderFooter } from './js/ui.js';
+    import { api } from './js/api.js';
+    renderFooter(); renderHeader(null);
+    api.getCompetitionInfo().then(renderHeader).catch(() => {});
+  </script>
+</body>
+</html>

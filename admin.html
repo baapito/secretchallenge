@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard — Baapito Secret Challenge</title>
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="wide page-enter">
+    <!-- LOGIN CARD -->
+    <section id="login-section" class="card red-accent" style="max-width:480px;margin:28px auto;">
+      <span class="q-badge">Restricted Organiser Console</span>
+      <h1 class="card-title" style="font-size:1.7rem;margin-top:6px;">Admin Sign In</h1>
+      <p class="card-subtitle" id="login-subtitle">
+        Only the authorised Baapito organiser account can access competition controls and private answer keys.
+      </p>
+
+      <div id="login-error" class="alert error hidden"></div>
+
+      <!-- Local Mode Auth -->
+      <form id="local-login-form" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="local-admin-key">Local Admin Access Key</label>
+          <input class="form-input mono" id="local-admin-key" type="password" placeholder="Paste key from server console" required />
+          <div class="form-help">Printed in your terminal when you run <code>npm start</code> and saved in <code>local-server/data/admin-key.txt</code> (gitignored).</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Unlock Local Admin Dashboard</button>
+      </form>
+
+      <!-- Firebase Mode Auth -->
+      <form id="firebase-login-form" class="hidden">
+        <div class="form-group">
+          <label class="form-label" for="fb-email">Admin Email</label>
+          <input class="form-input" id="fb-email" type="email" placeholder="business.baapito@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fb-password">Password</label>
+          <input class="form-input" id="fb-password" type="password" placeholder="Enter Firebase Admin password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In with Firebase Auth</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard-section" class="hidden">
+      <div class="level-header">
+        <div>
+          <span class="q-badge">Organiser Control Center</span>
+          <h1>Baapito Admin Dashboard</h1>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button id="refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+          <button id="export-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+          <button id="reset-demo-btn" class="btn btn-danger btn-sm hidden">Reset Demo Data</button>
+          <button id="logout-btn" class="btn btn-secondary btn-sm">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="admin-alert" class="hidden"></div>
+
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">Overview &amp; Winner</button>
+        <button class="tab-btn" data-tab="questions">Questions &amp; Answers</button>
+        <button class="tab-btn" data-tab="finalists">Finalists</button>
+        <button class="tab-btn" data-tab="settings">Competition Settings</button>
+        <button class="tab-btn" data-tab="audit">Audit Logs</button>
+      </div>
+
+      <!-- TAB: Overview -->
+      <div id="tab-overview" class="tab-panel">
+        <div class="card red-accent">
+          <h2 class="card-title">Main Prize Winner (₹500)</h2>
+          <div id="winner-box"></div>
+        </div>
+      </div>
+
+      <!-- TAB: Questions -->
+      <div id="tab-questions" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title" id="q-form-title">Add / Edit Question &amp; Private Answer Key</h2>
+          <p class="card-subtitle">Live editing enabled — add, edit, hide, or update answers anytime, even while the website is active. Answer keys stay strictly private on the server.</p>
+
+          <form id="question-form">
+            <input type="hidden" id="q-id" />
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="q-level">Level</label>
+                <select class="form-select" id="q-level">
+                  <option value="level1">Level 1 — Video Secret</option>
+                  <option value="level2">Level 2 — General Knowledge</option>
+                  <option value="level3">Level 3 — Baapito Investigation</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="q-type">Question Type</label>
+                <select class="form-select" id="q-type">
+                  <option value="text">Text Answer</option>
+                  <option value="mcq">Multiple Choice (MCQ)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="q-order">Display Order</label>
+                <input class="form-input" id="q-order" type="number" min="1" max="100" value="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="q-enabled">Published Status</label>
+                <select class="form-select" id="q-enabled">
+                  <option value="true">Enabled (Visible)</option>
+                  <option value="false">Disabled (Hidden)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="q-prompt">Question Text</label>
+              <textarea class="form-textarea" id="q-prompt" required placeholder="Enter the question participants will see..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="q-hint">Optional Hint</label>
+              <input class="form-input" id="q-hint" type="text" placeholder="Shown lightly under the question (optional)" />
+            </div>
+
+            <div id="mcq-options-group" class="form-group hidden">
+              <label class="form-label" for="q-options">MCQ Options (one per line, formatted as <code>a: Option text</code>)</label>
+              <textarea class="form-textarea mono" id="q-options" placeholder="a: Red&#10;b: Blue&#10;c: Purple&#10;d: Black"></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="q-answer">Correct Answer (for MCQ, use option ID like <code>b</code>)</label>
+                <input class="form-input" id="q-answer" type="text" required placeholder="e.g., Crimson or b" />
+              </div>
+              <div class="form-group" id="alt-group">
+                <label class="form-label" for="q-alternatives">Accepted Alternative Spellings (comma-separated)</label>
+                <input class="form-input" id="q-alternatives" type="text" placeholder="e.g., alt-spelling, nickname" />
+              </div>
+            </div>
+
+            <div class="grid-2" id="typo-group">
+              <div class="form-group">
+                <label class="consent-box" style="margin:0;">
+                  <input type="checkbox" id="q-allow-typo" checked />
+                  <span>Allow bounded spelling tolerance (safe Levenshtein)</span>
+                </label>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="q-max-typo">Max Edit Distance (0–2)</label>
+                <input class="form-input" id="q-max-typo" type="number" min="0" max="2" value="1" />
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+              <button type="submit" class="btn btn-primary">Save Question &amp; Answer Key</button>
+              <button type="button" id="q-reset-form" class="btn btn-secondary">Clear Form</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h2 class="card-title" style="margin:0;">All Configured Questions</h2>
+            <select class="form-select" id="filter-level" style="width:auto;">
+              <option value="all">All Levels</option>
+              <option value="level1">Level 1</option>
+              <option value="level2">Level 2</option>
+              <option value="level3">Level 3</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Level / #</th>
+                  <th>Type</th>
+                  <th>Question</th>
+                  <th>Private Answer</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="questions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Finalists -->
+      <div id="tab-finalists" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title">Eligible Finalists</h2>
+          <p class="card-subtitle">Participants who completed all 3 levels after the main prize was claimed.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Finalist #</th>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Mobile</th>
+                  <th>UPI ID</th>
+                  <th>Registered At</th>
+                </tr>
+              </thead>
+              <tbody id="finalists-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Settings -->
+      <div id="tab-settings" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title">Competition Dates, Status &amp; Finalist Reward</h2>
+          <form id="settings-form">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="s-status">Competition Status</label>
+                <select class="form-select" id="s-status">
+                  <option value="active">Active (Open)</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-max-attempts">Max Attempts Per Level</label>
+                <input class="form-input" id="s-max-attempts" type="number" min="3" max="50" value="15" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-start">Start Date (ISO / UTC)</label>
+                <input class="form-input mono" id="s-start" type="text" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-end">Closing Date (ISO / UTC)</label>
+                <input class="form-input mono" id="s-end" type="text" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="consent-box" style="margin:0;">
+                <input type="checkbox" id="s-fin-enabled" />
+                <span>Finalist reward has been officially announced</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="s-fin-text">Finalist Reward Message</label>
+              <textarea class="form-textarea" id="s-fin-text" placeholder="Describe exact announced finalist reward conditions..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="consent-box" style="margin:0;">
+                <input type="checkbox" id="s-demo-notice" />
+                <span>Show yellow "DEMO MODE" banner at top of website</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB: Audit Logs -->
+      <div id="tab-audit" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title">Server Audit Logs (Recent 60 Events)</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Event</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

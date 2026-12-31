@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Registration — Claim Your Spot | Baapito</title>
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-enter">
+    <div id="stepper" class="stepper"></div>
+
+    <div id="gate-loader" class="loader">
+      <div class="spinner"></div> Verifying server-side completion of all 35 questions...
+    </div>
+
+    <div id="gate-error" class="card hidden">
+      <h2 class="card-title">Access Denied</h2>
+      <p class="card-subtitle" id="gate-error-msg">You must complete all 3 levels in order before accessing registration.</p>
+      <a href="index.html" class="btn btn-primary">Return to Challenge Start</a>
+    </div>
+
+    <section id="register-card" class="card red-accent hidden">
+      <span class="q-badge">All 35 Questions Verified on Server ✓</span>
+      <h1 class="card-title" style="font-size:1.85rem;margin-top:6px;">Final Prize Registration</h1>
+      <p class="card-subtitle" id="register-subtitle">
+        Enter your name, email, and mobile number to lock your official server timestamp. We will contact you ONLY through <strong>business.baapito@gmail.com</strong>.
+      </p>
+
+      <div id="reg-status-banner" class="hidden"></div>
+      <div id="reg-error" class="alert error hidden"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fullName">Full Name <span class="req">*</span></label>
+          <input class="form-input" id="fullName" name="fullName" type="text" maxlength="80" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address <span class="req">*</span></label>
+          <input class="form-input" id="email" name="email" type="email" maxlength="120" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="mobile">Mobile Number (India) <span class="req">*</span></label>
+          <input class="form-input" id="mobile" name="mobile" type="tel" maxlength="14" placeholder="10-digit mobile number" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="upiId">UPI ID <span class="text-muted">(Optional — only for prize delivery)</span></label>
+          <input class="form-input" id="upiId" name="upiId" type="text" maxlength="98" placeholder="yourname@upi" />
+          <div class="form-help">We will NEVER ask for your UPI PIN, OTP, bank password, or Aadhaar number.</div>
+        </div>
+
+        <div class="alert info">
+          <strong>Privacy Notice &amp; Retention:</strong> Your name, email, mobile number, and optional UPI ID are used strictly to verify eligibility, contact the winner/finalists, and deliver prizes. Data is retained only as long as needed for prize fulfillment and deleted upon request via <a href="mailto:business.baapito@gmail.com" style="text-decoration:underline;color:#fff;">business.baapito@gmail.com</a>. Read our full <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Privacy Policy</a>.
+        </div>
+
+        <label class="consent-box" for="privacy-consent">
+          <input type="checkbox" id="privacy-consent" required />
+          <span>
+            I explicitly consent to Baapito collecting and processing these details solely to verify my entry, announce results, and deliver any eligible prize.
+          </span>
+        </label>
+
+        <button type="submit" id="register-btn" class="btn btn-primary btn-block">
+          Submit &amp; Lock Official Entry →
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/register.js"></script>
+</body>
+</html>
