@@ -69,8 +69,7 @@ export function renderHeader(statusInfo = null) {
   target.innerHTML = `
     ${statusInfo?.demoNotice ? `
       <div class="demo-banner">
-        <strong>DEMO MODE:</strong> Placeholder Baapito questions are active for local testing.
-        Update them anytime in the <a href="admin.html" style="text-decoration:underline;color:#fff;">Admin Dashboard</a>.
+        <strong>DEMO MODE:</strong> Placeholder questions are active for local testing.
       </div>
     ` : ''}
     <header class="site-header">
@@ -110,7 +109,6 @@ export function renderFooter() {
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
         <a href="contact.html">Contact Us</a>
-        <a href="admin.html">Admin</a>
       </div>
       <div>© ${new Date().getFullYear()} <strong>Baapito</strong> • <a href="mailto:business.baapito@gmail.com">business.baapito@gmail.com</a></div>
       <p class="footer-disclaimer">Free community challenge by Baapito. Not sponsored or endorsed by YouTube.</p>
