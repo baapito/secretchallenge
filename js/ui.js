@@ -60,12 +60,9 @@ export function renderHeader(statusInfo = null) {
     if (statusInfo.competitionStatus !== 'active') {
       pillClass = 'closed';
       pillText = statusInfo.competitionStatus === 'upcoming' ? 'Upcoming' : 'Closed';
-    } else if (statusInfo.prizeClaimed) {
-      pillClass = 'claimed';
-      pillText = 'Main Prize Claimed';
     } else {
       pillClass = 'live';
-      pillText = 'Live • ₹500 Open';
+      pillText = 'Live';
     }
   }
 
