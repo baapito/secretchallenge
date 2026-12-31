@@ -61,15 +61,9 @@ function showResult(result) {
   } else {
     const rewardBox = document.getElementById('finalist-reward-text');
     const badge = rewardBox?.parentElement?.querySelector('.q-badge');
-    if (result.finalistRewardEnabled) {
-      if (badge) badge.textContent = 'Finalist Gift • Officially Announced ✓';
-      rewardBox.textContent =
-        result.finalistRewardText ||
-        'All eligible finalists will receive a small gift. Gift value is decided by your finalist number. We contact you only from business.baapito@gmail.com.';
-    } else {
-      if (badge) badge.textContent = 'Finalist Gift • Not Announced Yet';
-      rewardBox.textContent = 'Finalist rewards have not been officially announced yet. Please check the official Baapito YouTube channel for updates.';
-    }
+    if (badge) badge.textContent = 'Finalist Update';
+    rewardBox.textContent =
+      'Finalist details and gift updates will be posted in the exact same YouTube video description and comment box after this tournament ends. We will contact finalists ONLY from business.baapito@gmail.com.';
     renderDetailsGrid('fin-details', result, false);
     finalistEl.classList.remove('hidden');
   }
