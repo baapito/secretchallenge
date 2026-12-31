@@ -1,5 +1,22 @@
-import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=otp2';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js';
+import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=fix3';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=fix3';
+
+// Helpers to convert UTC ISO <-> IST datetime-local input value cleanly
+function isoToIstLocal(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const ist = new Date(d.getTime() + 5.5 * 60 * 60 * 1000);
+  return ist.toISOString().slice(0, 16);
+}
+
+function istLocalToIso(localVal) {
+  if (!localVal) return '';
+  // Treat entered time strictly as India Standard Time (+05:30)
+  const d = new Date(`${localVal}:00+05:30`);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toISOString();
+}
 
 const loginSection = document.getElementById('login-section');
 const dashboardSection = document.getElementById('dashboard-section');
@@ -172,11 +189,11 @@ function renderOverview(data) {
     </tr>
   `).join('') || '<tr><td colspan="7" class="text-muted text-center">No finalists registered yet.</td></tr>';
 
-  // Settings form
+  // Settings form (shown in easy IST date/time pickers!)
   document.getElementById('s-status').value = s.competitionStatus || 'active';
   document.getElementById('s-max-attempts').value = String(s.maxAttemptsPerLevel ?? 15);
-  document.getElementById('s-start').value = s.startDate || '';
-  document.getElementById('s-end').value = s.endDate || '';
+  document.getElementById('s-start').value = isoToIstLocal(s.startDate);
+  document.getElementById('s-end').value = isoToIstLocal(s.endDate);
   document.getElementById('s-fin-enabled').checked = Boolean(s.finalistRewardEnabled);
   document.getElementById('s-fin-text').value = s.finalistRewardText || '';
   document.getElementById('s-demo-notice').checked = Boolean(s.demoNotice);
@@ -306,8 +323,8 @@ document.getElementById('settings-form').addEventListener('submit', async (e) =>
     await api.adminUpdateSettings({
       competitionStatus: document.getElementById('s-status').value,
       maxAttemptsPerLevel: Number(document.getElementById('s-max-attempts').value),
-      startDate: document.getElementById('s-start').value.trim(),
-      endDate: document.getElementById('s-end').value.trim(),
+      startDate: istLocalToIso(document.getElementById('s-start').value.trim()) || undefined,
+      endDate: istLocalToIso(document.getElementById('s-end').value.trim()) || undefined,
       finalistRewardEnabled: document.getElementById('s-fin-enabled').checked,
       finalistRewardText: document.getElementById('s-fin-text').value.trim(),
       demoNotice: document.getElementById('s-demo-notice').checked,
