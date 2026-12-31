@@ -96,14 +96,19 @@ async function init() {
   renderHeader(null);
   try { renderHeader(await api.getCompetitionInfo()); } catch {}
 
-  if (getSessionToken()) {
+  const params = new URLSearchParams(window.location.search);
+  const justRegistered = params.get('welcome') === '1';
+
+  // Auto-show the card ONLY right after submitting registration (?welcome=1).
+  // Clicking "My Result" from the menu always opens the Email Lookup form first!
+  if (justRegistered && getSessionToken()) {
     try {
       const result = await api.getSessionResult();
       loader.classList.add('hidden');
       showResult(result);
       return;
     } catch {
-      // No completed registration in this session — show email lookup card
+      // Fallback to email lookup form
     }
   }
   loader.classList.add('hidden');
