@@ -1,4 +1,4 @@
-import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js';
+import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=otp2';
 import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js';
 
 const loginSection = document.getElementById('login-section');
