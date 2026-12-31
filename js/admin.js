@@ -1,4 +1,4 @@
-import { api, getMode, getLocalAdminKey, setLocalAdminKey } from './api.js';
+import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js';
 import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js';
 
 const loginSection = document.getElementById('login-section');
@@ -326,20 +326,56 @@ localLoginForm.addEventListener('submit', async (e) => {
   await loadDashboard();
 });
 
-fbLoginForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  loginError.classList.add('hidden');
-  try {
-    await api.adminSignInFirebase(
-      document.getElementById('fb-email').value.trim(),
-      document.getElementById('fb-password').value
-    );
-    await loadDashboard();
-  } catch (err) {
-    loginError.classList.remove('hidden');
-    loginError.textContent = err.message || 'Firebase sign-in failed.';
-  }
-});
+const requestOtpBtn = document.getElementById('request-otp-btn');
+const otpVerifyForm = document.getElementById('otp-verify-form');
+const otpInfo = document.getElementById('otp-info');
+
+if (requestOtpBtn) {
+  requestOtpBtn.addEventListener('click', async () => {
+    loginError.classList.add('hidden');
+    requestOtpBtn.disabled = true;
+    requestOtpBtn.textContent = 'Generating New 6-Digit Code...';
+    try {
+      await api.adminRequestOtp();
+      otpInfo.className = 'alert success';
+      otpInfo.innerHTML = '<strong>New 6-digit code ready!</strong> Open <strong>Firebase Console → Firestore → <code>admin_settings</code> → <code>login_otp</code></strong> and enter the 6-digit <code>code</code> below within 5 minutes.';
+      document.getElementById('otp-code').value = '';
+      document.getElementById('otp-code').focus();
+    } catch (err) {
+      loginError.classList.remove('hidden');
+      loginError.textContent = err.message || 'Could not generate code. Please wait a moment and try again.';
+    } finally {
+      requestOtpBtn.disabled = false;
+      requestOtpBtn.textContent = 'Generate New 6-Digit Code in Firestore';
+    }
+  });
+}
+
+if (otpVerifyForm) {
+  otpVerifyForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    loginError.classList.add('hidden');
+    const code = document.getElementById('otp-code').value.trim();
+    if (!/^\d{6}$/.test(code)) {
+      loginError.classList.remove('hidden');
+      loginError.textContent = 'Please enter the exact 6-digit number from Firestore.';
+      return;
+    }
+    const btn = document.getElementById('verify-otp-btn');
+    btn.disabled = true;
+    btn.textContent = 'Verifying Code...';
+    try {
+      await api.adminVerifyOtp(code);
+      await loadDashboard();
+    } catch (err) {
+      loginError.classList.remove('hidden');
+      loginError.textContent = err.message || 'Invalid or expired 6-digit code.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Unlock Admin Dashboard →';
+    }
+  });
+}
 
 async function init() {
   renderFooter();
@@ -348,8 +384,7 @@ async function init() {
 
   if (getMode() === 'firebase') {
     fbLoginForm.classList.remove('hidden');
-    const user = await api.getFirebaseCurrentUser();
-    if (user) await loadDashboard();
+    if (getAdminSessionToken()) await loadDashboard();
   } else {
     localLoginForm.classList.remove('hidden');
     resetDemoBtn.classList.remove('hidden');
