@@ -1,10 +1,9 @@
-import { api } from './api.js?v=lb1';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=lb1';
+import { api } from './api.js?v=light2';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=light2';
 
 const loader = document.getElementById('lb-loader');
 const errBox = document.getElementById('lb-error');
 const content = document.getElementById('lb-content');
-const refreshBtn = document.getElementById('lb-refresh-btn');
 
 async function loadLeaderboard() {
   errBox.classList.add('hidden');
@@ -74,7 +73,5 @@ async function init() {
   } catch {}
   await loadLeaderboard();
 }
-
-if (refreshBtn) refreshBtn.addEventListener('click', loadLeaderboard);
 
 init();
