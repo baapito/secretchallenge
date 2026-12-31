@@ -1,5 +1,5 @@
-import { api, getSessionToken } from './api.js';
-import { renderHeader, renderFooter, formatDate, escapeHtml } from './ui.js';
+import { api, getSessionToken } from './api.js?v=fix3';
+import { renderHeader, renderFooter, formatDateTime, escapeHtml } from './ui.js?v=fix3';
 
 const acceptBox = document.getElementById('accept-rules');
 const startBtn = document.getElementById('start-btn');
@@ -16,8 +16,8 @@ async function init() {
     renderHeader(info);
 
     document.getElementById('prize-value').textContent = info.prizeAmount ?? 500;
-    document.getElementById('start-date').textContent = `${formatDate(info.startDate)} • 12 AM IST`;
-    document.getElementById('end-date').textContent = `${formatDate(info.endDate)} • 11:59 PM IST`;
+    document.getElementById('start-date').textContent = formatDateTime(info.startDate);
+    document.getElementById('end-date').textContent = formatDateTime(info.endDate);
 
     if (info.levelCounts) {
       document.getElementById('count-l1').textContent = `${info.levelCounts.level1} Questions`;
