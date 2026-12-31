@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Final Registration — Claim Your Spot | Baapito</title>
+  <title>Final Registration | Baapito</title>
   <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=light1" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -14,21 +14,19 @@
     <div id="stepper" class="stepper"></div>
 
     <div id="gate-loader" class="loader">
-      <div class="spinner"></div> Verifying server-side completion of all 35 questions...
+      <div class="spinner"></div> Checking your progress...
     </div>
 
-    <div id="gate-error" class="card hidden">
-      <h2 class="card-title">Access Denied</h2>
-      <p class="card-subtitle" id="gate-error-msg">You must complete all 3 levels in order before accessing registration.</p>
-      <a href="index.html" class="btn btn-primary">Return to Challenge Start</a>
+    <div id="gate-error" class="card hidden text-center">
+      <h2 class="card-title" style="justify-content:center;">Locked</h2>
+      <p class="card-subtitle" id="gate-error-msg">Finish all 3 levels first to unlock this page.</p>
+      <a href="index.html" class="btn btn-primary">Go to Home</a>
     </div>
 
     <section id="register-card" class="card red-accent hidden">
-      <span class="q-badge">All 35 Questions Verified on Server ✓</span>
-      <h1 class="card-title" style="font-size:1.85rem;margin-top:6px;">Final Prize Registration</h1>
-      <p class="card-subtitle" id="register-subtitle">
-        Enter your name, email, and mobile number to lock your official server timestamp. We will contact you ONLY through <strong>business.baapito@gmail.com</strong>.
-      </p>
+      <span class="q-badge">All Levels Verified ✓</span>
+      <h1 class="card-title" style="font-size:1.6rem;margin-top:4px;">Claim Your Entry</h1>
+      <p class="card-subtitle" id="register-subtitle">Enter your details below to lock your official rank.</p>
 
       <div id="reg-status-banner" class="hidden"></div>
       <div id="reg-error" class="alert error hidden"></div>
@@ -36,95 +34,64 @@
       <form id="register-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="fullName">Full Name <span class="req">*</span></label>
-          <input class="form-input" id="fullName" name="fullName" type="text" maxlength="80" placeholder="Enter your full name" required />
+          <input class="form-input" id="fullName" name="fullName" type="text" maxlength="80" placeholder="Your full name" required />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="state">State / Union Territory <span class="req">*</span></label>
-          <input class="form-input" id="state" name="state" list="india-states" type="text" maxlength="60" placeholder="Select or type your state (e.g., West Bengal)" required />
+          <label class="form-label" for="state">State <span class="req">*</span></label>
+          <input class="form-input" id="state" name="state" list="india-states" type="text" maxlength="60" placeholder="Select or type your state" required />
           <datalist id="india-states">
-            <option value="Andhra Pradesh"></option>
-            <option value="Arunachal Pradesh"></option>
-            <option value="Assam"></option>
-            <option value="Bihar"></option>
-            <option value="Chhattisgarh"></option>
-            <option value="Goa"></option>
-            <option value="Gujarat"></option>
-            <option value="Haryana"></option>
-            <option value="Himachal Pradesh"></option>
-            <option value="Jharkhand"></option>
-            <option value="Karnataka"></option>
-            <option value="Kerala"></option>
-            <option value="Madhya Pradesh"></option>
-            <option value="Maharashtra"></option>
-            <option value="Manipur"></option>
-            <option value="Meghalaya"></option>
-            <option value="Mizoram"></option>
-            <option value="Nagaland"></option>
-            <option value="Odisha"></option>
-            <option value="Punjab"></option>
-            <option value="Rajasthan"></option>
-            <option value="Sikkim"></option>
-            <option value="Tamil Nadu"></option>
-            <option value="Telangana"></option>
-            <option value="Tripura"></option>
-            <option value="Uttar Pradesh"></option>
-            <option value="Uttarakhand"></option>
-            <option value="West Bengal"></option>
-            <option value="Andaman and Nicobar Islands"></option>
-            <option value="Chandigarh"></option>
-            <option value="Dadra and Nagar Haveli and Daman and Diu"></option>
-            <option value="Delhi"></option>
-            <option value="Jammu and Kashmir"></option>
-            <option value="Ladakh"></option>
-            <option value="Lakshadweep"></option>
-            <option value="Puducherry"></option>
+            <option value="Andhra Pradesh"></option><option value="Arunachal Pradesh"></option>
+            <option value="Assam"></option><option value="Bihar"></option>
+            <option value="Chhattisgarh"></option><option value="Goa"></option>
+            <option value="Gujarat"></option><option value="Haryana"></option>
+            <option value="Himachal Pradesh"></option><option value="Jharkhand"></option>
+            <option value="Karnataka"></option><option value="Kerala"></option>
+            <option value="Madhya Pradesh"></option><option value="Maharashtra"></option>
+            <option value="Manipur"></option><option value="Meghalaya"></option>
+            <option value="Mizoram"></option><option value="Nagaland"></option>
+            <option value="Odisha"></option><option value="Punjab"></option>
+            <option value="Rajasthan"></option><option value="Sikkim"></option>
+            <option value="Tamil Nadu"></option><option value="Telangana"></option>
+            <option value="Tripura"></option><option value="Uttar Pradesh"></option>
+            <option value="Uttarakhand"></option><option value="West Bengal"></option>
+            <option value="Andaman and Nicobar Islands"></option><option value="Chandigarh"></option>
+            <option value="Dadra and Nagar Haveli and Daman and Diu"></option><option value="Delhi"></option>
+            <option value="Jammu and Kashmir"></option><option value="Ladakh"></option>
+            <option value="Lakshadweep"></option><option value="Puducherry"></option>
           </datalist>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="email">Email Address <span class="req">*</span></label>
           <input class="form-input" id="email" name="email" type="email" maxlength="120" placeholder="you@example.com" required />
-          <div class="form-help" style="color:var(--yellow);">
-            Primary contact: we will email you here from <strong>business.baapito@gmail.com</strong>. Please double-check spelling!
-          </div>
+          <div class="form-help-important">Primary contact — we email you here from <strong>business.baapito@gmail.com</strong>.</div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="mobile">Mobile Number (India) <span class="req">*</span></label>
+          <label class="form-label" for="mobile">Mobile Number <span class="req">*</span></label>
           <input class="form-input" id="mobile" name="mobile" type="tel" maxlength="14" placeholder="10-digit mobile number" required />
-          <div class="form-help" style="color:var(--yellow);">
-            Backup / last option only: used only if we cannot reach you on your email above.
-          </div>
+          <div class="form-help-important">Backup / last option only — used only if we can’t reach you by email.</div>
         </div>
 
         <div class="alert info">
-          <strong>⚠️ Very Important — Please Double-Check Both:</strong>
-          Make sure your <strong>Email Address</strong> and <strong>Mobile Number</strong> are 100% correct before submitting.
-          We will contact you <strong>first &amp; primarily on that email</strong> from our official email
-          (<strong>business.baapito@gmail.com</strong>). Your <strong>mobile number</strong> will be used only as a
-          <strong>second / last backup option</strong> if we cannot reach you by email.
+          <strong>Important:</strong> Please double-check your <strong>email &amp; mobile number</strong>. We contact you <strong>first by email</strong> (business.baapito@gmail.com). Mobile is only our last backup option.
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="upiId">UPI ID <span class="text-muted">(Optional — only for prize delivery)</span></label>
+          <label class="form-label" for="upiId">UPI ID <span class="text-muted">(Optional — for prize only)</span></label>
           <input class="form-input" id="upiId" name="upiId" type="text" maxlength="98" placeholder="yourname@upi" />
-          <div class="form-help">We will NEVER ask for your UPI PIN, OTP, bank password, or Aadhaar number.</div>
-        </div>
-
-        <div class="alert info">
-          <strong>Privacy Notice &amp; Retention:</strong> Your name, email, mobile number, and optional UPI ID are used strictly to verify eligibility, contact the winner/finalists, and deliver prizes. Data is retained only as long as needed for prize fulfillment and deleted upon request via <a href="mailto:business.baapito@gmail.com" style="text-decoration:underline;color:#fff;">business.baapito@gmail.com</a>. Read our full <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;color:#fff;">Privacy Policy</a>.
         </div>
 
         <label class="consent-box" for="privacy-consent">
           <input type="checkbox" id="privacy-consent" required />
           <span>
-            I explicitly consent to Baapito collecting and processing these details solely to verify my entry, announce results, and deliver any eligible prize.
+            I agree to share these details for prize verification and delivery (<a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>).
           </span>
         </label>
 
         <button type="submit" id="register-btn" class="btn btn-primary btn-block">
-          Submit &amp; Lock Official Entry →
+          Submit &amp; Lock Entry →
         </button>
       </form>
     </section>
@@ -132,7 +99,7 @@
 
   <div id="site-footer"></div>
 
-  <script src="js/config.js?v=lb1"></script>
-  <script type="module" src="js/register.js?v=lb1"></script>
+  <script src="js/config.js?v=light1"></script>
+  <script type="module" src="js/register.js?v=light1"></script>
 </body>
 </html>
