@@ -153,6 +153,10 @@ export const api = {
     return getMode() === 'firebase' ? fbCall('getCompetitionInfo') : localFetch('/status');
   },
 
+  async getLeaderboard() {
+    return getMode() === 'firebase' ? fbCall('getLeaderboard') : localFetch('/leaderboard');
+  },
+
   async startSession(acceptedRules) {
     const data = getMode() === 'firebase'
       ? await fbCall('startSession', { acceptedRules })
