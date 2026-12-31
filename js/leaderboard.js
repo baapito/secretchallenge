@@ -1,5 +1,5 @@
 import { api } from './api.js?v=light2';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=light2';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=v10';
 
 const loader = document.getElementById('lb-loader');
 const errBox = document.getElementById('lb-error');
