@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BAAPITO SECRET CHALLENGE — Win ₹500</title>
-  <meta name="description" content="Scan the QR code in the Baapito YouTube video and crack 3 mystery levels to win ₹500. Free participation." />
+  <meta name="description" content="Scan the QR code in the Baapito YouTube video and win ₹500. Free participation." />
   <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=light1" />
 </head>
 <body>
   <div id="site-header"></div>
@@ -14,111 +14,84 @@
   <main class="page-enter">
     <section class="channel-banner-card" aria-label="Baapito Official YouTube Channel">
       <div class="channel-banner-art">
-        <img src="assets/baapito-banner.jpg" alt="Baapito official YouTube channel banner" />
+        <img src="assets/baapito-banner.jpg" alt="Baapito YouTube banner" />
       </div>
       <div class="channel-bar">
         <div class="channel-identity">
-          <img src="assets/baapito-logo.jpg" alt="Baapito channel logo" class="channel-avatar" />
+          <img src="assets/baapito-logo.jpg" alt="Baapito logo" class="channel-avatar" />
           <div class="channel-meta">
-            <div class="channel-handle">
-              Baapito
-              <span class="yt-badge">▶ Official Channel</span>
-            </div>
+            <div class="channel-handle">Baapito <span class="yt-badge">Official</span></div>
             <div class="channel-tagline">Let’s Do Incredible Things...</div>
           </div>
         </div>
         <a href="https://www.youtube.com/@Baapito" target="_blank" rel="noopener" class="channel-yt-btn">
-          ▶ Visit @Baapito
+          ▶ YouTube
         </a>
       </div>
     </section>
 
     <section class="hero">
-      <div class="eyebrow">YouTube QR Mystery Challenge • By Baapito</div>
-      <h1><span class="teal-accent">BAAPITO</span> <span class="accent">SECRET</span><br />CHALLENGE</h1>
-      <p class="hero-lead">
-        You found the hidden QR code. Now prove you know every secret clue, logic puzzle, and Baapito video detail across 3 locked levels.
-      </p>
+      <h1>Baapito <span class="accent">Secret Challenge</span></h1>
+      <p class="hero-lead">Solve all 3 levels first to win <strong>₹500</strong>. Free to play.</p>
 
       <div class="prize-showcase" id="prize-box">
-        <span class="prize-label">Main Grand Prize • First Valid Finisher</span>
+        <span class="prize-label">Main Prize • 1 Winner</span>
         <div class="prize-amount"><span class="currency">₹</span><span id="prize-value">500</span></div>
-        <span class="prize-sub" id="prize-status-text">Checking live prize status...</span>
+        <span class="prize-sub" id="prize-status-text">Loading...</span>
       </div>
 
       <div class="meta-strip">
-        <div class="meta-item">
-          <span class="k">Entry Fee</span>
-          <span class="v">100% Free</span>
-        </div>
-        <div class="meta-item">
-          <span class="k">Main Winner</span>
-          <span class="v">1 Winner (₹500)</span>
-        </div>
-        <div class="meta-item">
-          <span class="k">Start Date</span>
-          <span class="v" id="start-date">Loading...</span>
-        </div>
-        <div class="meta-item">
-          <span class="k">Closing Date</span>
-          <span class="v" id="end-date">Loading...</span>
-        </div>
+        <div class="meta-item"><span class="k">Entry</span><span class="v">Free</span></div>
+        <div class="meta-item"><span class="k">Starts</span><span class="v" id="start-date">—</span></div>
+        <div class="meta-item"><span class="k">Ends</span><span class="v" id="end-date">—</span></div>
       </div>
     </section>
 
     <div id="status-alert" class="hidden"></div>
 
-    <section class="card red-accent">
-      <h2 class="card-title">The 3-Level Mystery Map</h2>
-      <p class="card-subtitle">
-        Levels must be unlocked strictly in order. Every answer is verified securely on our server — zero shortcuts allowed.
-      </p>
-
+    <section class="card">
+      <h2 class="card-title">3 Quick Levels</h2>
       <div class="levels-grid">
         <div class="level-tile">
-          <span class="level-num">Level 01</span>
-          <h3>Video Secret Challenge</h3>
-          <p>Clues straight from the YouTube video containing this QR code. Small spelling mistakes are forgiven.</p>
+          <span class="level-num">Level 1</span>
+          <h3>Video Clues</h3>
           <span class="level-count" id="count-l1">5 Questions</span>
         </div>
         <div class="level-tile">
-          <span class="level-num">Level 02</span>
-          <h3>General Knowledge</h3>
-          <p>Fast-paced GK, cartoons, science, logic &amp; puzzles with randomized order and options.</p>
+          <span class="level-num">Level 2</span>
+          <h3>General Quiz</h3>
           <span class="level-count" id="count-l2">10 Questions</span>
         </div>
         <div class="level-tile">
-          <span class="level-num">Level 03</span>
-          <h3>Baapito Investigation</h3>
-          <p>The hardest stage: hidden objects, colors, words, locations &amp; past video details.</p>
+          <span class="level-num">Level 3</span>
+          <h3>Baapito Hunt</h3>
           <span class="level-count" id="count-l3">20 Questions</span>
         </div>
       </div>
     </section>
 
     <section class="card">
-      <h2 class="card-title">Official Rules &amp; Fair Play Notice</h2>
+      <h2 class="card-title">Quick Rules</h2>
       <ul class="rules-list">
-        <li>Participation is completely free — we will never ask for OTP, UPI PIN, bank password, or Aadhaar.</li>
-        <li>Only the <strong>first eligible participant</strong> whose valid server-side registration completes after solving all 35 questions wins ₹500.</li>
-        <li>All other eligible finalists who submit their <strong>name, email &amp; mobile number</strong> will receive a small gift — gift value is decided by your <strong>finalist number</strong>.</li>
-        <li>No personal data is collected until you successfully pass all 35 questions.</li>
-        <li>Organised by <strong>Baapito</strong>. We contact winners &amp; finalists <strong>ONLY</strong> from <a href="mailto:business.baapito@gmail.com">business.baapito@gmail.com</a>. Not sponsored by YouTube.</li>
+        <li>Free entry. Never share OTP, UPI PIN, password, or Aadhaar.</li>
+        <li>First valid finisher wins <strong>₹500</strong>.</li>
+        <li>Finalists get a gift based on their finalist number.</li>
+        <li>We contact winners <strong>only</strong> from <a href="mailto:business.baapito@gmail.com">business.baapito@gmail.com</a>.</li>
       </ul>
 
       <label class="consent-box" for="accept-rules">
         <input type="checkbox" id="accept-rules" />
         <span>
-          I have read and accept the <a href="rules.html" target="_blank" rel="noopener">Official Rules</a>,
-          <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>, and
-          <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a>.
+          I agree to the <a href="rules.html" target="_blank" rel="noopener">Rules</a>,
+          <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> &amp;
+          <a href="terms.html" target="_blank" rel="noopener">Terms</a>.
         </span>
       </label>
 
       <div id="start-error" class="alert error hidden"></div>
 
       <button id="start-btn" class="btn btn-primary btn-block" disabled>
-        Enter Level 1 — Begin The Hunt →
+        Start Level 1 →
       </button>
 
       <div id="reset-session-wrap" class="mt-2">
@@ -127,17 +100,12 @@
         </button>
       </div>
       <div id="reset-msg" class="alert success hidden mt-2"></div>
-
-      <div class="security-note">
-        <span>🔒</span>
-        <span>Server-verified progression • Private answer keys • No personal data collected on this page</span>
-      </div>
     </section>
   </main>
 
   <div id="site-footer"></div>
 
-  <script src="js/config.js?v=lb1"></script>
-  <script type="module" src="js/welcome.js?v=lb1"></script>
+  <script src="js/config.js?v=light1"></script>
+  <script type="module" src="js/welcome.js?v=light1"></script>
 </body>
 </html>
