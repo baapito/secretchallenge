@@ -1,5 +1,5 @@
-import { api, getSessionToken, setSessionToken } from './api.js?v=res3';
-import { renderHeader, renderFooter, formatDateTime, showToast } from './ui.js?v=v10';
+import { api, getSessionToken, setSessionToken } from './api.js?v=v16';
+import { renderHeader, renderFooter, formatDateTime, showToast } from './ui.js?v=v16';
 
 const acceptBox = document.getElementById('accept-rules');
 const startBtn = document.getElementById('start-btn');
@@ -93,7 +93,7 @@ async function init() {
           acceptBox.checked = true;
           startBtn.dataset.resume = 'result.html';
         } else if (state.nextLevel && state.nextLevel !== 'level1') {
-          const map = { level2: 'level2.html', level3: 'level3.html', register: 'register.html' };
+          const map = { level2: 'level2.html', level3: 'level3.html', review: 'review.html', register: 'register.html' };
           if (map[state.nextLevel]) {
             startBtn.textContent = `Resume Challenge (${state.nextLevel.toUpperCase()}) →`;
             startBtn.dataset.resume = map[state.nextLevel];
