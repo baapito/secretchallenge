@@ -25,7 +25,7 @@ async function init() {
   if (!getSessionToken()) {
     loader.classList.add('hidden');
     gateErr.classList.remove('hidden');
-    gateErrMsg.textContent = 'Direct access is blocked. You must start from the welcome page and complete all 35 questions in order.';
+    gateErrMsg.textContent = 'Direct access is blocked. You must start from the welcome page and complete all 30 questions in order.';
     renderStepper('register', []);
     return;
   }
