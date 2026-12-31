@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Leaderboard — Baapito Secret Challenge</title>
+  <meta name="description" content="Official verified winner and finalist rankings for the Baapito ₹500 Secret Challenge." />
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-enter">
+    <section class="hero" style="padding-bottom:18px;">
+      <div class="eyebrow">Verified Server Rankings</div>
+      <h1>OFFICIAL <span class="accent">LEADERBOARD</span></h1>
+      <p class="hero-lead">
+        Live rankings recorded strictly by server transaction time. Only display names and states are shown publicly to protect privacy.
+      </p>
+    </section>
+
+    <div id="lb-loader" class="loader">
+      <div class="spinner"></div> Loading verified rankings...
+    </div>
+
+    <div id="lb-error" class="alert error hidden"></div>
+
+    <div id="lb-content" class="hidden">
+      <section class="card red-accent" id="lb-winner-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0;">🏆 Main Winner (₹<span id="lb-prize">500</span>)</h2>
+          <button type="button" id="lb-refresh-btn" class="btn btn-secondary btn-sm">↻ Refresh</button>
+        </div>
+        <div id="lb-winner-box"></div>
+      </section>
+
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <h2 class="card-title" style="margin:0;">🎯 Eligible Finalists (Number by Number)</h2>
+          <span class="tag winner" id="lb-total-badge">0 Finishers</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Finalist #</th>
+                <th>Name</th>
+                <th>State</th>
+                <th>Verified At (IST)</th>
+              </tr>
+            </thead>
+            <tbody id="lb-finalists-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div class="text-center mt-3">
+      <a href="index.html" class="btn btn-secondary">← Back to Challenge Home</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js?v=lb1"></script>
+  <script type="module" src="js/leaderboard.js?v=lb1"></script>
+</body>
+</html>
