@@ -115,10 +115,8 @@ export function renderFooter() {
         <a href="contact.html">Contact Us</a>
         <a href="admin.html">Admin</a>
       </div>
-      <div>© ${new Date().getFullYear()} <strong>Baapito</strong> • “Let’s Do Incredible Things...” • <a href="mailto:business.baapito@gmail.com">business.baapito@gmail.com</a></div>
-      <p class="footer-disclaimer">
-        Independent community challenge organised solely by Baapito. YouTube is not affiliated with, sponsoring, endorsing, or administering this competition. Participation is completely free.
-      </p>
+      <div>© ${new Date().getFullYear()} <strong>Baapito</strong> • <a href="mailto:business.baapito@gmail.com">business.baapito@gmail.com</a></div>
+      <p class="footer-disclaimer">Free community challenge by Baapito. Not sponsored or endorsed by YouTube.</p>
     </footer>
   `;
 }
