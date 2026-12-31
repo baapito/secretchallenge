@@ -183,6 +183,12 @@ export const api = {
       : localFetch(`/verify/${encodeURIComponent(level)}`, { method: 'POST', body: { answers } });
   },
 
+  async submitReview(review) {
+    return getMode() === 'firebase'
+      ? fbCall('submitReview', { sessionToken: getSessionToken(), review })
+      : localFetch('/review', { method: 'POST', body: { review } });
+  },
+
   async submitRegistration(payload) {
     return getMode() === 'firebase'
       ? fbCall('submitRegistration', { sessionToken: getSessionToken(), ...payload })
