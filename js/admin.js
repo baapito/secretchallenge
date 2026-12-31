@@ -1,5 +1,5 @@
 import { api, getMode, getLocalAdminKey, setLocalAdminKey, getAdminSessionToken } from './api.js?v=lb1';
-import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=lb1';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime, showToast } from './ui.js?v=v10';
 
 // Helpers to convert UTC ISO <-> easy typed IST text ("YYYY-MM-DD HH:MM")
 function isoToIstLocal(iso) {
@@ -235,15 +235,11 @@ function renderOverview(data) {
     </tr>
   `).join('') || '<tr><td colspan="8" class="text-muted text-center">No finalists registered yet.</td></tr>';
 
-  // Settings form (direct typed IST date/time + optional calendar picker)
+  // Settings form — show exact typed text if saved, else IST formatted date
   document.getElementById('s-status').value = s.competitionStatus || 'active';
   document.getElementById('s-max-attempts').value = String(s.maxAttemptsPerLevel ?? 15);
-  document.getElementById('s-start').value = isoToIstTyped(s.startDate);
-  document.getElementById('s-end').value = isoToIstTyped(s.endDate);
-  const sp = document.getElementById('s-start-picker');
-  const ep = document.getElementById('s-end-picker');
-  if (sp) sp.value = isoToIstLocal(s.startDate);
-  if (ep) ep.value = isoToIstLocal(s.endDate);
+  document.getElementById('s-start').value = s.startDateText || isoToIstTyped(s.startDate);
+  document.getElementById('s-end').value = s.endDateText || isoToIstTyped(s.endDate);
   document.getElementById('s-fin-enabled').checked = Boolean(s.finalistRewardEnabled);
   document.getElementById('s-fin-text').value = s.finalistRewardText || '';
   document.getElementById('s-demo-notice').checked = Boolean(s.demoNotice);
@@ -380,46 +376,28 @@ document.getElementById('question-form').addEventListener('submit', async (e) =>
   }
 });
 
-// Sync optional calendar pickers -> typed text inputs
-const startPicker = document.getElementById('s-start-picker');
-const endPicker = document.getElementById('s-end-picker');
-if (startPicker) {
-  startPicker.addEventListener('change', () => {
-    if (startPicker.value) document.getElementById('s-start').value = startPicker.value.replace('T', ' ');
-  });
-}
-if (endPicker) {
-  endPicker.addEventListener('change', () => {
-    if (endPicker.value) document.getElementById('s-end').value = endPicker.value.replace('T', ' ');
-  });
-}
-
 document.getElementById('settings-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const rawStart = document.getElementById('s-start').value.trim();
   const rawEnd = document.getElementById('s-end').value.trim();
-  const startIso = rawStart ? istLocalToIso(rawStart) : undefined;
-  const endIso = rawEnd ? istLocalToIso(rawEnd) : undefined;
+  // Save exact typed text unconditionally; also parse into UTC ISO if it's a recognizable date!
+  const startIso = rawStart ? istLocalToIso(rawStart) : '';
+  const endIso = rawEnd ? istLocalToIso(rawEnd) : '';
 
-  if (rawStart && !startIso) {
-    showAdminAlert('error', 'Could not read Start Date & Time. Try format: 2027-01-01 00:00 or 01/01/2027 12:00 AM');
-    return;
-  }
-  if (rawEnd && !endIso) {
-    showAdminAlert('error', 'Could not read Closing Date & Time. Try format: 2027-01-05 23:59 or 05/01/2027 11:59 PM');
-    return;
-  }
+  const payload = {
+    competitionStatus: document.getElementById('s-status').value,
+    maxAttemptsPerLevel: Number(document.getElementById('s-max-attempts').value),
+    startDateText: rawStart,
+    endDateText: rawEnd,
+    finalistRewardEnabled: document.getElementById('s-fin-enabled').checked,
+    finalistRewardText: document.getElementById('s-fin-text').value.trim(),
+    demoNotice: document.getElementById('s-demo-notice').checked,
+  };
+  if (startIso) payload.startDate = startIso;
+  if (endIso) payload.endDate = endIso;
 
   try {
-    await api.adminUpdateSettings({
-      competitionStatus: document.getElementById('s-status').value,
-      maxAttemptsPerLevel: Number(document.getElementById('s-max-attempts').value),
-      startDate: startIso,
-      endDate: endIso,
-      finalistRewardEnabled: document.getElementById('s-fin-enabled').checked,
-      finalistRewardText: document.getElementById('s-fin-text').value.trim(),
-      demoNotice: document.getElementById('s-demo-notice').checked,
-    });
+    await api.adminUpdateSettings(payload);
     showAdminAlert('success', 'Competition settings updated!');
     await loadDashboard();
   } catch (err) {
