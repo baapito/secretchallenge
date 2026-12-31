@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Review — Unlock Claim Page | Baapito</title>
+  <link rel="icon" type="image/jpeg" href="assets/baapito-logo.jpg" />
+  <link rel="stylesheet" href="css/styles.css?v=v16" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-enter">
+    <div id="stepper" class="stepper"></div>
+
+    <div id="review-loader" class="loader">
+      <div class="spinner"></div> Checking your progress...
+    </div>
+
+    <div id="review-locked" class="card hidden text-center">
+      <h2 class="card-title" style="justify-content:center;">Locked</h2>
+      <p class="card-subtitle" id="review-locked-msg">Complete all 3 levels first to unlock the review step.</p>
+      <a href="index.html" class="btn btn-primary">Go to Home</a>
+    </div>
+
+    <section id="review-card" class="card red-accent hidden">
+      <span class="q-badge">All 3 Levels Completed ✓ • One Quick Step Left</span>
+      <h1 class="card-title" style="font-size:1.55rem;margin-top:6px;">Write a Quick Review</h1>
+      <p class="card-subtitle">
+        Write anything you like about the challenge — your feedback, favorite clue, or a short message for Baapito — to unlock the Claim page!
+      </p>
+
+      <div id="review-error" class="alert error hidden"></div>
+
+      <form id="review-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="review-text">Your Review <span class="req">*</span></label>
+          <textarea
+            class="form-textarea"
+            id="review-text"
+            maxlength="1000"
+            rows="4"
+            placeholder="Write anything here (e.g., Awesome challenge! Loved Level 2 puzzles!)..."
+            required
+          ></textarea>
+          <div class="form-help">Anything you write is accepted • Unlocks the Claim page immediately</div>
+        </div>
+
+        <button type="submit" id="review-btn" class="btn btn-primary btn-block">
+          Submit Review &amp; Go to Claim Page →
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/config.js?v=v16"></script>
+  <script type="module" src="js/review.js?v=v16"></script>
+</body>
+</html>
