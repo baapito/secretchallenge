@@ -14,6 +14,24 @@
 
 const SESSION_KEY = 'baapito_session_token';
 const LOCAL_ADMIN_KEY = 'baapito_local_admin_key';
+const ADMIN_SESSION_KEY = 'baapito_admin_session_token';
+
+export function getAdminSessionToken() {
+  try {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setAdminSessionToken(token) {
+  try {
+    if (token) sessionStorage.setItem(ADMIN_SESSION_KEY, token);
+    else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 export function getSessionToken() {
   try {
@@ -173,61 +191,63 @@ export const api = {
       : localFetch('/session/result');
   },
 
-  // -------------------- Admin API --------------------
+  // -------------------- Admin API (Firestore 6-Digit OTP) --------------------
 
-  async adminSignInFirebase(email, password) {
-    const { auth, authMod } = await loadFirebase();
-    return authMod.signInWithEmailAndPassword(auth, email, password);
+  async adminRequestOtp() {
+    return fbCall('adminRequestOtp');
+  },
+
+  async adminVerifyOtp(code) {
+    const data = await fbCall('adminVerifyOtp', { code });
+    if (data.adminSessionToken) setAdminSessionToken(data.adminSessionToken);
+    return data;
   },
 
   async adminSignOutFirebase() {
     if (getMode() === 'firebase') {
-      const { auth, authMod } = await loadFirebase();
-      await authMod.signOut(auth);
+      const tok = getAdminSessionToken();
+      if (tok) {
+        try { await fbCall('adminLogout', { adminSessionToken: tok }); } catch {}
+      }
+      setAdminSessionToken('');
     } else {
       setLocalAdminKey('');
     }
   },
 
-  async getFirebaseCurrentUser() {
-    if (getMode() !== 'firebase') return null;
-    const { auth } = await loadFirebase();
-    return auth.currentUser;
-  },
-
   async adminGetOverview() {
     return getMode() === 'firebase'
-      ? fbCall('adminGetOverview')
+      ? fbCall('adminGetOverview', { adminSessionToken: getAdminSessionToken() })
       : localFetch('/admin/overview', { admin: true });
   },
 
   async adminSaveQuestion(questionPayload) {
     return getMode() === 'firebase'
-      ? fbCall('adminSaveQuestion', questionPayload)
+      ? fbCall('adminSaveQuestion', { ...questionPayload, adminSessionToken: getAdminSessionToken() })
       : localFetch('/admin/questions', { method: 'POST', body: questionPayload, admin: true });
   },
 
   async adminDeleteQuestion(id, level) {
     return getMode() === 'firebase'
-      ? fbCall('adminDeleteQuestion', { id, level })
+      ? fbCall('adminDeleteQuestion', { id, level, adminSessionToken: getAdminSessionToken() })
       : localFetch(`/admin/questions/${encodeURIComponent(id)}`, { method: 'DELETE', admin: true });
   },
 
   async adminToggleQuestion(id, level, enabled) {
     return getMode() === 'firebase'
-      ? fbCall('adminToggleQuestion', { id, level, enabled })
+      ? fbCall('adminToggleQuestion', { id, level, enabled, adminSessionToken: getAdminSessionToken() })
       : localFetch(`/admin/questions/${encodeURIComponent(id)}/toggle`, { method: 'POST', admin: true });
   },
 
   async adminUpdateSettings(settingsPayload) {
     return getMode() === 'firebase'
-      ? fbCall('adminUpdateSettings', settingsPayload)
+      ? fbCall('adminUpdateSettings', { ...settingsPayload, adminSessionToken: getAdminSessionToken() })
       : localFetch('/admin/settings', { method: 'POST', body: settingsPayload, admin: true });
   },
 
   async adminExportParticipants() {
     if (getMode() === 'firebase') {
-      return fbCall('adminExportParticipants');
+      return fbCall('adminExportParticipants', { adminSessionToken: getAdminSessionToken() });
     }
     const csv = await localFetch('/admin/export', { admin: true });
     return { csv, filename: 'baapito-participants.csv' };
