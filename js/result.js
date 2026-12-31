@@ -1,69 +1,112 @@
-import { api, getSessionToken } from './api.js';
-import { renderHeader, renderFooter } from './ui.js';
+import { api, getSessionToken } from './api.js?v=res1';
+import { renderHeader, renderFooter, escapeHtml, formatDateTime } from './ui.js?v=res1';
 
 const loader = document.getElementById('result-loader');
-const errCard = document.getElementById('result-error');
-const errMsg = document.getElementById('result-error-msg');
+const lookupCard = document.getElementById('lookup-card');
+const lookupForm = document.getElementById('lookup-form');
+const lookupErr = document.getElementById('lookup-error');
+const lookupBtn = document.getElementById('lookup-btn');
 const winnerEl = document.getElementById('result-winner');
 const finalistEl = document.getElementById('result-finalist');
 
 function spawnConfetti() {
   const host = document.getElementById('confetti');
-  if (!host) return;
-  const colors = ['#f7eb18', '#00e5c3', '#ff2d9b', '#c084fc', '#ff2e44', '#ffffff'];
-  for (let i = 0; i < 42; i++) {
+  if (!host || host.children.length > 0) return;
+  const colors = ['#f7eb18', '#00bfa1', '#e11d74', '#7c3aed', '#dc2626'];
+  for (let i = 0; i < 36; i++) {
     const piece = document.createElement('span');
     piece.className = 'confetti-piece';
     piece.style.left = `${Math.random() * 100}%`;
     piece.style.background = colors[i % colors.length];
-    piece.style.animationDuration = `${2.6 + Math.random() * 2.8}s`;
-    piece.style.animationDelay = `${Math.random() * 1.8}s`;
-    piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+    piece.style.animationDuration = `${2.6 + Math.random() * 2.6}s`;
+    piece.style.animationDelay = `${Math.random() * 1.4}s`;
     host.appendChild(piece);
   }
 }
 
-async function init() {
-  renderFooter();
-  renderHeader(null);
-
-  try {
-    const info = await api.getCompetitionInfo();
-    renderHeader(info);
-  } catch {
-    // non-fatal
+function renderDetailsGrid(targetId, result, isWinner) {
+  const box = document.getElementById(targetId);
+  if (!box) return;
+  const items = [];
+  if (!isWinner) {
+    items.push({ k: 'Finalist #', v: result.finalistNumber ? `#${result.finalistNumber}` : 'Recorded', style: 'color:var(--teal);' });
   }
+  if (result.fullName) items.push({ k: 'Name', v: result.fullName });
+  if (result.state) items.push({ k: 'State', v: result.state });
+  if (result.maskedEmail) items.push({ k: 'Email', v: result.maskedEmail });
+  if (result.maskedMobile) items.push({ k: 'Mobile', v: result.maskedMobile });
+  items.push({ k: 'Reference ID', v: result.participantId || '—', mono: true });
+  if (result.registeredAt) items.push({ k: 'Verified At', v: formatDateTime(result.registeredAt) });
+  if (typeof result.hasUpi === 'boolean') items.push({ k: 'UPI Saved', v: result.hasUpi ? 'Yes' : 'Not added' });
+  items.push({ k: 'Status', v: isWinner ? 'MAIN WINNER' : 'FINALIST', style: isWinner ? 'color:#92400e;' : 'color:var(--teal);' });
 
-  if (!getSessionToken()) {
-    loader.classList.add('hidden');
-    errCard.classList.remove('hidden');
+  box.innerHTML = items.map((it) => `
+    <div class="meta-item">
+      <span class="k">${escapeHtml(it.k)}</span>
+      <span class="v ${it.mono ? 'mono' : ''}" style="${it.style || ''};font-size:0.86rem;word-break:break-word;">${escapeHtml(it.v)}</span>
+    </div>
+  `).join('');
+}
+
+function showResult(result) {
+  winnerEl.classList.add('hidden');
+  finalistEl.classList.add('hidden');
+  lookupCard.classList.add('hidden');
+
+  if (result.role === 'winner') {
+    document.getElementById('win-amount').textContent = result.prizeAmount ?? 500;
+    renderDetailsGrid('win-details', result, true);
+    winnerEl.classList.remove('hidden');
+    spawnConfetti();
+  } else {
+    document.getElementById('finalist-reward-text').textContent =
+      result.finalistRewardText ||
+      'All eligible finalists will receive a small gift. Gift value is decided by your finalist number. We contact you only from business.baapito@gmail.com.';
+    renderDetailsGrid('fin-details', result, false);
+    finalistEl.classList.remove('hidden');
+  }
+}
+
+lookupForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  lookupErr.classList.add('hidden');
+  const email = document.getElementById('lookup-email').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    lookupErr.classList.remove('hidden');
+    lookupErr.textContent = 'Please enter a valid email address.';
     return;
   }
 
+  lookupBtn.disabled = true;
+  lookupBtn.textContent = 'Searching...';
   try {
-    const result = await api.getSessionResult();
-    loader.classList.add('hidden');
-
-    if (result.role === 'winner') {
-      document.getElementById('win-amount').textContent = result.prizeAmount ?? 500;
-      document.getElementById('win-ref').textContent = result.participantId || '—';
-      winnerEl.classList.remove('hidden');
-      spawnConfetti();
-    } else {
-      document.getElementById('fin-ref').textContent = result.participantId || '—';
-      const finNumEl = document.getElementById('fin-number');
-      if (finNumEl) finNumEl.textContent = result.finalistNumber ? `#${result.finalistNumber}` : 'Recorded';
-      const rewardTextEl = document.getElementById('finalist-reward-text');
-      rewardTextEl.textContent =
-        result.finalistRewardText ||
-        'All eligible finalists will receive a small gift. The gift value is decided according to your finalist number. We will contact you ONLY through our official email: business.baapito@gmail.com.';
-      finalistEl.classList.remove('hidden');
-    }
+    const result = await api.lookupResultByEmail(email);
+    showResult(result);
   } catch (err) {
-    loader.classList.add('hidden');
-    errCard.classList.remove('hidden');
-    errMsg.textContent = err.message || 'No completed registration found for this session.';
+    lookupErr.classList.remove('hidden');
+    lookupErr.textContent = err.message || 'Email not found or spelling mistake! Please check your email and try again.';
+  } finally {
+    lookupBtn.disabled = false;
+    lookupBtn.textContent = 'Check My Result';
   }
+});
+
+async function init() {
+  renderFooter();
+  renderHeader(null);
+  try { renderHeader(await api.getCompetitionInfo()); } catch {}
+
+  if (getSessionToken()) {
+    try {
+      const result = await api.getSessionResult();
+      loader.classList.add('hidden');
+      showResult(result);
+      return;
+    } catch {
+      // No completed registration in this session — show email lookup card
+    }
+  }
+  loader.classList.add('hidden');
 }
 
 init();
