@@ -1,5 +1,5 @@
-import { api, getSessionToken, setSessionToken } from './api.js?v=fix4';
-import { renderHeader, renderFooter, formatDateTime, escapeHtml, showToast } from './ui.js?v=fix4';
+import { api, getSessionToken, setSessionToken } from './api.js?v=lb1';
+import { renderHeader, renderFooter, formatDateTime, escapeHtml, showToast } from './ui.js?v=lb1';
 
 const acceptBox = document.getElementById('accept-rules');
 const startBtn = document.getElementById('start-btn');
